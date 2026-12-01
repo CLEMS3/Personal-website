@@ -78,7 +78,7 @@ export const fr: Translations = {
         name: "Chiffrement homomorphe pour le machine learning",
         kind: "Chiffrement homomorphe",
         description:
-          "Les composants d'un réseau de neurones calculées sur des données chiffrées avec le schéma CKKS : multiplication de matrices, convolution 2D et activations polynomiales.",
+          "Les composants d'un réseau de neurones calculés sur des données chiffrées avec le schéma CKKS : multiplication de matrices, convolution 2D et activations polynomiales.",
         stack: ["C++", "OpenFHE", "CKKS"],
         repo: "https://github.com/CLEMS3/FHE-Matrix-Multiplication",
       },
@@ -93,7 +93,6 @@ export const fr: Translations = {
         role: "Consultant stagiaire Cybersécurité & AI Trust",
         dates: "juin – nov. 2026",
         points: [
-          "Membre du stream AI Trust du Cyberlab, consacré à la sécurité des systèmes d'IA.",
           "Rédaction d'un article sur les injections de prompt indirectes.",
           "R&D sur la correction de vulnérabilités assistée par IA et le déploiement automatisé de correctifs de sécurité.",
           "Missions client : audit de gestion de crise et analyses d'impact métier (BIA).",
@@ -166,6 +165,7 @@ export const fr: Translations = {
     title: "En dehors du travail",
     items: [
       "Trésorier de l'AEDI, l'association des étudiants du département informatique de l'INSA Lyon (2024–2025) : gestion du budget, d'une équipe de 20 personnes et organisation de forums entreprises.",
+      "Coordinateur d'événements au Club d'Œnologie de l'INSA Lyon (2024–2025) : co-organisation de dégustations mensuelles jusqu'à 70 participants et participation à un concours d'œnologie étudiant.",
       "Social chair de la section Phi Kappa Sigma de l'Illinois Tech (2026).",
     ],
     languagesTitle: "Langues",

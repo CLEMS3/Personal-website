@@ -91,7 +91,6 @@ export const en = {
         role: "Cybersecurity & AI Trust consultant intern",
         dates: "Jun – Nov 2026",
         points: [
-          "Member of the Cyberlab's AI Trust stream, which works on the security of AI systems.",
           "Wrote an article on indirect prompt injection attacks.",
           "R&D on AI-assisted vulnerability patching and automated deployment of security patches.",
           "Client work on crisis-management audits and business impact analyses.",
@@ -164,6 +163,7 @@ export const en = {
     title: "Beyond work",
     items: [
       "Treasurer of AEDI, the computer science student association at INSA Lyon (2024–2025): managed its budget, led a 20-person team and organized career fairs.",
+      "Events coordinator of the INSA Lyon Wine Tasting Club (2024–2025): co-organized monthly tastings for up to 70 people and took part in a student wine-tasting competition.",
       "Social chair of the Phi Kappa Sigma chapter at Illinois Tech (2026).",
     ],
     languagesTitle: "Languages",
