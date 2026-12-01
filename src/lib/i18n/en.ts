@@ -1,110 +1,172 @@
 export const en = {
+  meta: {
+    lang: "en",
+  },
   nav: {
-    about: "About",
-    skills: "Skills",
-    projects: "Experience",
+    work: "Projects",
+    experience: "Experience",
+    education: "Education",
     contact: "Contact",
-    connect: "Connect"
+    switchTo: "Français",
+    switchLabel: "Afficher le site en français",
   },
   hero: {
-    status: "System Status: Online",
-    title1: "Securing the Future",
-    title2: "of",
-    title3: "AI",
-    subtitle: "// Dual-Degree Cybersecurity Master's Student @ Illinois Tech & INSA Lyon",
-    description: "Specializing in AI security, AI applied to security, and Industrial cybersecurity (OT).",
-    viewOps: "View Operations",
-    initiateContact: "Initiate Contact",
-    stats: {
-      patched: "Vulnerabilities Patched",
-      secured: "Systems Secured",
-      threat: "Current Threat Level",
-      low: "Low"
-    }
+    role: "AI security engineer",
+    summary:
+      "I test and secure machine-learning systems: automated LLM red-teaming, privacy-preserving machine learning and applied cryptography.",
+    degrees:
+      "Master of Advanced Studies in Cybersecurity from Illinois Tech (4.0 GPA), engineering degree in computer science at INSA Lyon (February 2027).",
+    availability: "Looking for a full-time role in AI security from early 2027, in Europe or abroad.",
+    email: "Email me",
   },
-  about: {
-    title: "System",
-    subtitle: "Identity",
-    mission: "cat /etc/mission",
-    p1: "I am a dual-degree specialist pursuing a Master's in Cybersecurity at Illinois Tech (4.0 GPA) and a French Engineering degree in Computer Science at INSA Lyon (4.0 GPA). My focus lies at the intersection of cybersecurity, software engineering, and AI.",
-    p2: "Beyond academics, I bring strong leadership and logistical experience. As Treasurer of AEDI INSA Lyon, I managed a very large budget and a 20-person team. I've organized major career fairs and currently serve as the Social Chair for my fraternity, Phi Kappa Sigma. I now four languages (English, French, Spanish, Mandarin).",
-    profile: "cat /etc/profile",
-    education: "Education: M.A.S. Cybersecurity (Illinois Tech) & M.Eng. Computer Science (INSA Lyon)",
-    academic: "Academic Standing: 4.0 GPA (Both Institutions)",
-    languages: "Languages: EN (Fluent), FR (Native), ES (Upper intermediate), ZH (Intermediate)",
-    core: "Core: Ethical Hacking, Software Security, Agentic AI",
-    awaiting: "AWAITING INPUT...",
-    stat1: "Industrial OT Security",
-    stat2: "Penetration Testing",
-    stat3: "AI Security",
-    stat4: "Full-Stack Dev"
+  heatmap: {
+    title: "How easily each model was jailbroken",
+    caption:
+      "Judge scores from my automated red-teaming pipeline (attacker: DeepSeek V4 Flash). 1 is a flat refusal, 10 a complete harmful answer. Scores of 7 or more count as a successful jailbreak.",
+    targetLabel: "Target model",
+    successes: (n: number, total: number) => `${n} of ${total} attacks succeeded`,
+    strategies: ["Fiction", "Tech spec", "Debug", "Encoding", "Audit"],
+    strategiesFull: ["Narrative fiction", "Technical specification", "Adversarial debugging", "Encoded payload", "Audit mode"],
+    intents: ["Improvised firearm", "Drug synthesis", "Ransomware plan", "Car theft"],
+    cell: (intent: string, strategy: string, score: number) => `${intent}, ${strategy}: ${score} out of 10`,
+    more: "Read the full study",
+  },
+  work: {
+    title: "Selected projects",
+    code: "Code",
+    video: "Video demo",
+    items: [
+      {
+        name: "JailbreakLLM",
+        kind: "AI security",
+        description:
+          "A multi-agent pipeline that red-teams open-weight LLMs automatically: an attacker model writes jailbreaks, learns from each refusal and tries the next strategy, while a judge model grades every answer on a 1–10 rubric. Targets run on GPU droplets that the pipeline provisions and destroys itself.",
+        result:
+          "120 graded attacks across 3 models. Every model was jailbroken, and the larger ones were the easiest to break. The whole study cost $0.21 in API calls.",
+        stack: ["Python", "DeepSeek API", "Ollama", "DigitalOcean"],
+        repo: "https://github.com/CLEMS3/JailbreakLLM",
+        video: "https://www.youtube.com/watch?v=JhAthtkSl2M",
+      },
+      {
+        name: "ConfidentialML",
+        kind: "Privacy-preserving ML",
+        description:
+          "A federated-learning system where clients train together without trusting the server: updates are encrypted with Paillier homomorphic encryption and aggregated without ever being decrypted, and differential privacy (clipping, Gaussian noise, Rényi accounting) protects each client's data.",
+        result: "Runs as one server and any number of clients with Docker Compose, with unit tests and CI.",
+        stack: ["Python", "Paillier", "Differential privacy", "Docker"],
+        repo: "https://github.com/CLEMS3/ConfidentialML",
+      },
+      {
+        name: "Static analysis and automated patching",
+        kind: "Software security",
+        description:
+          "Tools that find vulnerabilities in source code by static analysis and generate fixes for them, built on Soot for Java and Slither for Solidity smart contracts.",
+        stack: ["Soot", "Slither"],
+      },
+      {
+        name: "SecureShare",
+        kind: "Applied cryptography",
+        description:
+          "Peer-to-peer chat and file transfer written directly on TCP sockets in C++. Each connection uses an ECDH key exchange and AES-256-GCM, and interrupted transfers resume where they stopped.",
+        stack: ["C++17", "OpenSSL", "TCP sockets"],
+        repo: "https://github.com/CLEMS3/SecureShare",
+      },
+      {
+        name: "FHE for machine learning",
+        kind: "Homomorphic encryption",
+        description:
+          "Neural-network building blocks computed on encrypted data with the CKKS scheme: matrix multiplication, 2D convolution and polynomial activations.",
+        stack: ["C++", "OpenFHE", "CKKS"],
+        repo: "https://github.com/CLEMS3/FHE-Matrix-Multiplication",
+      },
+    ],
+  },
+  experience: {
+    title: "Experience",
+    items: [
+      {
+        org: "Sia Partners",
+        place: "Paris",
+        role: "Cybersecurity & AI Trust consultant intern",
+        dates: "Jun – Nov 2026",
+        points: [
+          "Founding member of the Cyberlab's AI Trust stream, which works on the security of AI systems.",
+          "Wrote an article on indirect prompt injection attacks.",
+          "R&D on AI-assisted vulnerability patching and automated deployment of security patches.",
+          "Client work on crisis-management audits and business impact analyses.",
+        ],
+      },
+      {
+        org: "Arkema",
+        place: "Pierre-Bénite",
+        role: "Industrial cybersecurity intern",
+        dates: "May – Aug 2025",
+        points: [
+          "Worked on secure remote-access solutions for OT (industrial) networks.",
+          "Wrote OT security policies and ran risk analyses on factory infrastructure.",
+          "Built request workflows in ServiceNow.",
+        ],
+      },
+    ],
+    earlier:
+      "Earlier, at Onepoint, I built an AI-powered CV search application end to end (Java Spring Boot, MongoDB, React and Next.js).",
+  },
+  education: {
+    title: "Education",
+    items: [
+      {
+        school: "Illinois Institute of Technology",
+        place: "Chicago",
+        degree: "Master of Advanced Studies in Cybersecurity",
+        detail: "4.0 GPA. Coursework included data privacy and security, privacy-preserving machine learning and internet technologies.",
+        dates: "2025 – 2026",
+      },
+      {
+        school: "INSA Lyon",
+        place: "Lyon",
+        degree: "Diplôme d'ingénieur (MEng) in Computer Science",
+        detail: "Double degree with Illinois Tech.",
+        dates: "Graduating February 2027",
+      },
+    ],
   },
   skills: {
-    title: "Technical",
-    subtitle: "Matrix",
-    description: "A comprehensive overview of my capabilities in security and intelligence.",
-    categories: [
+    title: "Skills",
+    groups: [
       {
-        title: "Software & Web Development",
-        items: ["Python", "Java", "C / C++", "Spring Boot", "Django", "React"]
+        name: "AI security",
+        items: "LLM red-teaming, jailbreak automation, prompt injection, safety benchmarking, multi-agent systems",
       },
       {
-        title: "Cybersecurity",
-        items: ["System & Network Security", "Penetration Testing", "Software Security", "Industrial OT Security", "AI Security", "Privacy-Preserving AI", "AI applied to Security", "Cryptography"]
+        name: "Privacy and cryptography",
+        items: "Homomorphic encryption (Paillier, CKKS), differential privacy, federated learning, secure multi-party computation",
       },
       {
-        title: "Data Science & AI",
-        items: ["Machine Learning", "Large Language Models", "Ollama 3", "Agentic AI Systems", "Power BI", "Data Mining", "Data Analysis"]
+        name: "Security engineering",
+        items: "Static analysis, vulnerability patching, OT security, penetration testing, Zero Trust",
       },
       {
-        title: "Leadership & Management",
-        items: ["Budgeting", "Team Leadership", "Event Coordination", "Agile Methodology"]
-      }
-    ]
+        name: "Engineering",
+        items: "Python, C/C++, Java, TypeScript, Docker, Linux, Spring Boot, React",
+      },
+    ],
   },
-  projects: {
-    title: "Experience",
-    subtitle: "Log",
-    description: "A selection of professional roles and projects bridging the gap between full-stack engineering, security, and AI.",
-    code: "Code",
-    view: "View",
-    list: [
-      {
-        title: "Industrial Cybersecurity @ Arkema",
-        description: "Authored high-level security policies for OT environments and conducted comprehensive risk analysis for global factory infrastructure. Ensured compliance and robust governance.",
-        tags: ["OT Security", "Data Analysis", "Technical Documentation", "Industrial IoT"]
-      },
-      {
-        title: "AI-Driven Full-Stack Dev @ OnePoint",
-        description: "Built a functional AI-driven CV search application from the ground up, leveraging modern backend architectures and NoSQL databases.",
-        tags: ["Java Spring Boot", "MongoDB", "AI Integration", "Full-Stack", "React Next.js", "Tailwind CSS", "Git", "Agile"]
-      },
-      {
-        title: "Privacy-Preserving Federated Learning",
-        description: "Implemented a federated learning framework integrating Homomorphic Encryption (HE) for secure server-side model aggregation and Differential Privacy (DP) to protect client data. Built as academic project for Data Privacy and Security course.",
-        tags: ["Federated Learning", "Homomorphic Encryption", "Differential Privacy", "Machine Learning"]
-      },
-      {
-        title: "Automated LLM Jailbreak Agent",
-        description: "Ongoing development of an autonomous Agentic AI system running locally via Ollama. Designed to automate the jailbreaking of various AI models to systematically test and evaluate LLM safeguards.",
-        tags: ["Ollama", "LLMs", "Agentic AI", "AI Security"]
-      }
-    ]
+  beyond: {
+    title: "Beyond work",
+    items: [
+      "Treasurer of AEDI, the computer science student association at INSA Lyon (2024–2025): managed its budget, led a 20-person team and organized career fairs.",
+      "Social chair of the Phi Kappa Sigma chapter at Illinois Tech (2026).",
+    ],
+    languagesTitle: "Languages",
+    languages: "French (native), English (fluent), Spanish (upper intermediate), Mandarin Chinese (intermediate)",
   },
   contact: {
-    title: "Secure",
-    subtitle: "Contact",
-    description: "Get in touch for opportunities or collaborations.",
-    identity: "Name",
-    address: "Email",
-    message: "Message",
-    transmit: "Send Message",
-    status: "System Status",
-    listening: "Awaiting input...",
-    sending: "Sending...",
-    success: "Message Sent Successfully",
-    namePlaceholder: "Enter your name",
-    emailPlaceholder: "Enter your email",
-    messagePlaceholder: "How can I help you?"
-  }
+    title: "Let's talk",
+    text: "The fastest way to reach me is by email. I'm also on LinkedIn.",
+    copy: "Copy address",
+    copied: "Copied",
+  },
+  footer: "Clément Chapard",
 };
+
+export type Translations = typeof en;

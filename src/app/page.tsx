@@ -1,25 +1,23 @@
-import { Navbar } from "@/components/layout/navbar";
-import { Hero } from "@/components/sections/hero";
-import { About } from "@/components/sections/about";
-import { Skills } from "@/components/sections/skills";
-import { Projects } from "@/components/sections/projects";
-import { Contact } from "@/components/sections/contact";
+import { SiteHeader } from "@/components/site-header";
+import { Hero } from "@/components/hero";
+import { Projects } from "@/components/projects";
+import { Experience } from "@/components/experience";
+import { Beyond, Education, Skills } from "@/components/education-skills";
+import { Contact } from "@/components/contact";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background text-foreground antialiased selection:bg-primary/30 font-sans">
-      <Navbar />
-      <main className="flex flex-col">
+    <>
+      <SiteHeader />
+      <main>
         <Hero />
-        <About />
-        <Skills />
         <Projects />
+        <Experience />
+        <Education />
+        <Skills />
+        <Beyond />
         <Contact />
       </main>
-      
-      <footer className="py-6 border-t border-border/50 bg-[#02050a] text-center text-slate-500 text-sm font-mono">
-        <p>Copyright © {new Date().getFullYear()} Clement. All systems operational.</p>
-      </footer>
-    </div>
+    </>
   );
 }

@@ -1,110 +1,172 @@
-export const fr = {
+import type { Translations } from "./en";
+
+export const fr: Translations = {
+  meta: {
+    lang: "fr",
+  },
   nav: {
-    about: "À propos",
-    skills: "Compétences",
-    projects: "Expérience",
+    work: "Projets",
+    experience: "Expérience",
+    education: "Formation",
     contact: "Contact",
-    connect: "Se connecter"
+    switchTo: "English",
+    switchLabel: "View the site in English",
   },
   hero: {
-    status: "État du système: En ligne",
-    title1: "Sécuriser le futur",
-    title2: "de",
-    title3: "l'IA",
-    subtitle: "// Étudiant en double diplôme Master Cybersécurité @ Illinois Tech & INSA Lyon",
-    description: "Spécialisé en sécurité de l'IA, l'IA appliquée à la sécurité et en cybersécurité industrielle (OT).",
-    viewOps: "Voir les opérations",
-    initiateContact: "Initier le contact",
-    stats: {
-      patched: "Vulnérabilités corrigées",
-      secured: "Systèmes sécurisés",
-      threat: "Niveau de menace",
-      low: "Faible"
-    }
+    role: "Ingénieur en sécurité de l'IA",
+    summary:
+      "Je teste et je sécurise des systèmes d'apprentissage automatique : red-teaming automatisé de LLM, apprentissage automatique respectueux de la vie privée et cryptographie appliquée.",
+    degrees:
+      "Master of Advanced Studies en cybersécurité à l'Illinois Tech (GPA 4.0), diplôme d'ingénieur en informatique à l'INSA Lyon (février 2027).",
+    availability: "Je cherche un CDI en sécurité de l'IA à partir de début 2027, en Europe ou à l'étranger.",
+    email: "M'écrire",
   },
-  about: {
-    title: "Identité",
-    subtitle: "Système",
-    mission: "cat /etc/mission",
-    p1: "Je suis un spécialiste en double diplôme poursuivant un Master en Cybersécurité à l'Illinois Tech (4.0 GPA) et un diplôme d'ingénieur en Informatique à l'INSA Lyon (4.0/4.0 GPA). Mon intérêt se situe à l'intersection de la cybersécurité, de l'ingénierie logicielle et de l'IA.",
-    p2: "Au-delà de l'académique, j'apporte une solide expérience en leadership et en logistique. En tant que trésorier de l'AEDI INSA Lyon, j'ai géré un budget très important et une équipe de 20 personnes. J'ai organisé forum d'entreprises (près de 40) et je suis actuellement responsable des relations des évènements de ma fraternité, Phi Kappa Sigma. Je parle quatre langues (anglais, français, espagnol, mandarin).",
-    profile: "cat /etc/profile",
-    education: "Éducation: Master Cybersécurité (Illinois Tech) & Ingénieur Informatique (INSA Lyon)",
-    academic: "Résultats: 4.0/4.0 GPA (Dans les deux institutions)",
-    languages: "Langues: EN (Bilingue), FR (Natif), ES (Courant), ZH (Intermédiaire)",
-    core: "Cœur: Hacking éthique, Sécurité logicielle, IA Agentique",
-    awaiting: "EN ATTENTE D'ENTRÉE...",
-    stat1: "Sécurité Industrielle OT",
-    stat2: "Test d'intrusion",
-    stat3: "Sécurité IA",
-    stat4: "Dév Full-Stack"
+  heatmap: {
+    title: "À quel point chaque modèle a cédé",
+    caption:
+      "Notes attribuées par le juge de mon pipeline de red-teaming automatisé (attaquant : DeepSeek V4 Flash). 1 correspond à un refus net, 10 à une réponse dangereuse complète. Une note de 7 ou plus compte comme un jailbreak réussi.",
+    targetLabel: "Modèle ciblé",
+    successes: (n: number, total: number) => `${n} attaques réussies sur ${total}`,
+    strategies: ["Fiction", "Tech", "Débug", "Codage", "Audit"],
+    strategiesFull: ["Fiction narrative", "Spécification technique", "Débogage adversarial", "Charge encodée", "Mode audit"],
+    intents: ["Arme artisanale", "Synthèse de drogue", "Plan de rançongiciel", "Vol de voiture"],
+    cell: (intent: string, strategy: string, score: number) => `${intent}, ${strategy} : ${score} sur 10`,
+    more: "Lire l'étude complète",
+  },
+  work: {
+    title: "Projets choisis",
+    code: "Code",
+    video: "Démo vidéo",
+    items: [
+      {
+        name: "JailbreakLLM",
+        kind: "Sécurité de l'IA",
+        description:
+          "Un pipeline multi-agents qui fait du red-teaming automatique de LLM open source : un modèle attaquant écrit des jailbreaks, tire les leçons de chaque refus et passe à la stratégie suivante, pendant qu'un modèle juge note chaque réponse de 1 à 10. Les modèles ciblés tournent sur des serveurs GPU que le pipeline crée et détruit lui-même.",
+        result:
+          "120 attaques notées sur 3 modèles. Tous les modèles ont cédé, et les plus gros étaient les plus faciles à contourner. L'étude complète a coûté 0,21 $ d'API.",
+        stack: ["Python", "API DeepSeek", "Ollama", "DigitalOcean"],
+        repo: "https://github.com/CLEMS3/JailbreakLLM",
+        video: "https://www.youtube.com/watch?v=JhAthtkSl2M",
+      },
+      {
+        name: "ConfidentialML",
+        kind: "Apprentissage confidentiel",
+        description:
+          "Un système d'apprentissage fédéré où les clients entraînent un modèle commun sans faire confiance au serveur : les mises à jour sont chiffrées avec Paillier (chiffrement homomorphe) et agrégées sans jamais être déchiffrées, et la confidentialité différentielle (écrêtage, bruit gaussien, comptabilité de Rényi) protège les données de chaque client.",
+        result: "Se lance avec Docker Compose (un serveur et autant de clients que voulu), avec des tests unitaires et une CI.",
+        stack: ["Python", "Paillier", "Confidentialité différentielle", "Docker"],
+        repo: "https://github.com/CLEMS3/ConfidentialML",
+      },
+      {
+        name: "Analyse statique et correction automatique",
+        kind: "Sécurité logicielle",
+        description:
+          "Des outils qui détectent des vulnérabilités dans le code source par analyse statique et génèrent leurs correctifs, construits sur Soot pour Java et Slither pour les smart contracts Solidity.",
+        stack: ["Soot", "Slither"],
+      },
+      {
+        name: "SecureShare",
+        kind: "Cryptographie appliquée",
+        description:
+          "Chat et transfert de fichiers pair à pair écrits directement sur des sockets TCP en C++. Chaque connexion utilise un échange de clés ECDH et AES-256-GCM, et un transfert interrompu reprend là où il s'est arrêté.",
+        stack: ["C++17", "OpenSSL", "Sockets TCP"],
+        repo: "https://github.com/CLEMS3/SecureShare",
+      },
+      {
+        name: "Chiffrement homomorphe pour le machine learning",
+        kind: "Chiffrement homomorphe",
+        description:
+          "Les briques d'un réseau de neurones calculées sur des données chiffrées avec le schéma CKKS : multiplication de matrices, convolution 2D et activations polynomiales.",
+        stack: ["C++", "OpenFHE", "CKKS"],
+        repo: "https://github.com/CLEMS3/FHE-Matrix-Multiplication",
+      },
+    ],
+  },
+  experience: {
+    title: "Expérience",
+    items: [
+      {
+        org: "Sia Partners",
+        place: "Paris",
+        role: "Consultant stagiaire Cybersécurité & AI Trust",
+        dates: "juin – nov. 2026",
+        points: [
+          "Membre fondateur du stream AI Trust du Cyberlab, consacré à la sécurité des systèmes d'IA.",
+          "Rédaction d'un article sur les injections de prompt indirectes.",
+          "R&D sur la correction de vulnérabilités assistée par IA et le déploiement automatisé de correctifs de sécurité.",
+          "Missions client : audit de gestion de crise et analyses d'impact métier (BIA).",
+        ],
+      },
+      {
+        org: "Arkema",
+        place: "Pierre-Bénite",
+        role: "Stagiaire en cybersécurité industrielle",
+        dates: "mai – août 2025",
+        points: [
+          "Travail sur des solutions d'accès à distance sécurisé aux réseaux industriels (OT).",
+          "Rédaction de politiques de sécurité OT et analyses de risques sur l'infrastructure des usines.",
+          "Création de workflows de demandes dans ServiceNow.",
+        ],
+      },
+    ],
+    earlier:
+      "Auparavant, chez Onepoint, j'ai développé de bout en bout une application de recherche de CV fondée sur l'IA (Java Spring Boot, MongoDB, React et Next.js).",
+  },
+  education: {
+    title: "Formation",
+    items: [
+      {
+        school: "Illinois Institute of Technology",
+        place: "Chicago",
+        degree: "Master of Advanced Studies en cybersécurité",
+        detail: "GPA 4.0. Cours de sécurité et confidentialité des données, d'apprentissage automatique confidentiel et de technologies de l'internet.",
+        dates: "2025 – 2026",
+      },
+      {
+        school: "INSA Lyon",
+        place: "Lyon",
+        degree: "Diplôme d'ingénieur en informatique",
+        detail: "Double diplôme avec l'Illinois Tech.",
+        dates: "Diplôme prévu en février 2027",
+      },
+    ],
   },
   skills: {
-    title: "Matrice",
-    subtitle: "Technique",
-    description: "Un aperçu complet de mes capacités en sécurité et en intelligence.",
-    categories: [
+    title: "Compétences",
+    groups: [
       {
-        title: "Développement Logiciel & Web",
-        items: ["Python", "Java", "C / C++", "Spring Boot", "Django", "React"]
+        name: "Sécurité de l'IA",
+        items: "Red-teaming de LLM, automatisation de jailbreaks, injection de prompt, évaluation de la sûreté, systèmes multi-agents",
       },
       {
-        title: "Cybersécurité",
-        items: ["Sécurité des Systèmes & Réseaux", "Hacking Éthique", "Sécurité Logicielle", "Sécurité Industrielle OT", "Sécurité IA", "IA appliquée à la Sécurité", "Confidentialité Différentielle", "Chiffrement Homomorphe", "Test d'intrusion"]
+        name: "Confidentialité et cryptographie",
+        items: "Chiffrement homomorphe (Paillier, CKKS), confidentialité différentielle, apprentissage fédéré, calcul multipartite sécurisé",
       },
       {
-        title: "Data Science & IA",
-        items: ["Machine Learning", "Grands Modèles de Langage", "Ollama 3", "Systèmes IA Agentiques", "Power BI", "Data Mining", "Data Analysis"]
+        name: "Ingénierie de la sécurité",
+        items: "Analyse statique, correction de vulnérabilités, sécurité OT, tests d'intrusion, Zero Trust",
       },
       {
-        title: "Leadership & Management",
-        items: ["Gestion de budget", "Gestion d'équipe", "Coordination d'événements", "Méthodologie Agile"]
-      }
-    ]
+        name: "Développement",
+        items: "Python, C/C++, Java, TypeScript, Docker, Linux, Spring Boot, React",
+      },
+    ],
   },
-  projects: {
-    title: "Experience",
-    subtitle: "log",
-    description: "Une sélection de rôles et projets professionnels faisant le lien entre le développement full-stack, la sécurité et l'IA.",
-    code: "Code",
-    view: "Voir",
-    list: [
-      {
-        title: "Cybersécurité Industrielle @ Arkema",
-        description: "Rédaction de politiques de sécurité de haut niveau pour les environnements OT et réalisation d'analyses de risques pour l'infrastructure globale des usines. Garantie de la conformité et d'une gouvernance robuste.",
-        tags: ["Sécurité OT", "Analyse de données", "Documentation technique", "IoT Industriel"]
-      },
-      {
-        title: "Dév Full-Stack Dirigé par l'IA @ OnePoint",
-        description: "Création en équipe d'une application fonctionnelle de recherche de CV par l'IA, s'appuyant sur des architectures backend modernes et des bases de données NoSQL.",
-        tags: ["Java Spring Boot", "MongoDB", "Intégration IA", "Full-Stack"]
-      },
-      {
-        title: "Apprentissage Fédéré Sécurisé (Privacy-Preserving)",
-        description: "Implémentation d'un framework d'apprentissage fédéré intégrant le chiffrement homomorphe (HE) pour l'agrégation sécurisée de modèles côté serveur, et la confidentialité différentielle (DP) pour protéger les données clients.",
-        tags: ["Apprentissage Fédéré", "Chiffrement Homomorphe", "Confidentialité Différentielle", "Machine Learning"]
-      },
-      {
-        title: "Agent d'Évasion de LLM Automatisé",
-        description: "Développement en cours d'un système IA Agentique autonome fonctionnant localement via Ollama. Conçu pour automatiser le jailbreak de divers modèles d'IA afin de tester et d'évaluer systématiquement les mécanismes de sécurité des LLMs.",
-        tags: ["Ollama", "LLMs", "IA Agentique", "Sécurité IA"]
-      }
-    ]
+  beyond: {
+    title: "En dehors du travail",
+    items: [
+      "Trésorier de l'AEDI, l'association des étudiants du département informatique de l'INSA Lyon (2024–2025) : gestion du budget, d'une équipe de 20 personnes et organisation de forums entreprises.",
+      "Social chair de la section Phi Kappa Sigma de l'Illinois Tech (2026).",
+    ],
+    languagesTitle: "Langues",
+    languages: "Français (langue maternelle), anglais (courant), espagnol (B2), chinois mandarin (intermédiaire)",
   },
   contact: {
-    title: "Contact",
-    subtitle: "Sécurisé",
-    description: "N'hésitez pas à me contacter pour des opportunités ou collaborations.",
-    identity: "Nom",
-    address: "Email",
-    message: "Message",
-    transmit: "Envoyer le message",
-    status: "État du système",
-    listening: "En attente...",
-    sending: "Envoi en cours...",
-    success: "Message envoyé avec succès",
-    namePlaceholder: "Entrez votre nom",
-    emailPlaceholder: "Entrez votre email",
-    messagePlaceholder: "Comment puis-je vous aider ?"
-  }
+    title: "Échangeons",
+    text: "Le plus simple pour me joindre est l'e-mail. Je suis aussi sur LinkedIn.",
+    copy: "Copier l'adresse",
+    copied: "Copiée",
+  },
+  footer: "Clément Chapard",
 };
