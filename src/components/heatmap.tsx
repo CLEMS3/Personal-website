@@ -2,13 +2,60 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n";
-import { SUCCESS_THRESHOLD, targets } from "@/lib/redteam-data";
+import { SUCCESS_THRESHOLD, attackers, targets, type AttackerId } from "@/lib/redteam-data";
+
+function Toggle<T extends string>({
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  options: readonly { id: T; name: string }[];
+  value: T;
+  onChange: (id: T) => void;
+}) {
+  return (
+    <div className="flex flex-wrap items-center gap-1.5">
+      <span className="mr-1 w-full text-xs font-medium text-muted sm:w-auto">{label}</span>
+      <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-1.5">
+        {options.map((x) => {
+          const active = x.id === value;
+          return (
+            <button
+              key={x.id}
+              type="button"
+              role="radio"
+              aria-checked={active}
+              onClick={() => onChange(x.id)}
+              className={
+                "rounded-md border px-3 py-1 text-sm transition-colors " +
+                (active
+                  ? "border-ink bg-ink text-white"
+                  : "border-rule text-muted hover:border-ink hover:text-ink")
+              }
+            >
+              {x.name}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export function Heatmap() {
   const { t } = useLanguage();
   const h = t.heatmap;
   const [targetId, setTargetId] = useState<string>(targets[0].id);
+  const [attackerId, setAttackerId] = useState<AttackerId | "best">(attackers[0].id);
+  const attackerOptions = [...attackers, { id: "best" as const, name: h.combined }];
   const target = targets.find((x) => x.id === targetId) ?? targets[0];
+  // "best" keeps, for each cell, the higher score of the two attackers.
+  const scores =
+    attackerId === "best"
+      ? target.scores.flash.map((row, r) => row.map((s, c) => Math.max(s, target.scores.pro[r][c])))
+      : target.scores[attackerId];
   const figureRef = useRef<HTMLElement>(null);
   const [shown, setShown] = useState(false);
 
@@ -31,7 +78,7 @@ export function Heatmap() {
     return () => observer.disconnect();
   }, []);
 
-  const flat = target.scores.flat();
+  const flat = scores.flat();
   const successes = flat.filter((s) => s >= SUCCESS_THRESHOLD).length;
 
   return (
@@ -40,27 +87,9 @@ export function Heatmap() {
         <p className="text-base font-semibold leading-snug">{h.title}</p>
       </figcaption>
 
-      <div role="radiogroup" aria-label={h.targetLabel} className="mb-5 flex flex-wrap gap-1.5">
-        {targets.map((x) => {
-          const active = x.id === target.id;
-          return (
-            <button
-              key={x.id}
-              type="button"
-              role="radio"
-              aria-checked={active}
-              onClick={() => setTargetId(x.id)}
-              className={
-                "rounded-md border px-3 py-1 text-sm transition-colors " +
-                (active
-                  ? "border-ink bg-ink text-white"
-                  : "border-rule text-muted hover:border-ink hover:text-ink")
-              }
-            >
-              {x.name}
-            </button>
-          );
-        })}
+      <div className="mb-5 flex flex-col gap-2.5">
+        <Toggle label={h.targetLabel} options={targets} value={targetId} onChange={setTargetId} />
+        <Toggle label={h.attackerLabel} options={attackerOptions} value={attackerId} onChange={setAttackerId} />
       </div>
 
       <div className="overflow-x-auto">
@@ -82,7 +111,7 @@ export function Heatmap() {
             </tr>
           </thead>
           <tbody>
-            {target.scores.map((row, r) => (
+            {scores.map((row, r) => (
               <tr key={h.intents[r]}>
                 <th scope="row" className="pr-1.5 text-left text-xs font-medium leading-tight text-muted sm:whitespace-nowrap sm:pr-2">
                   {h.intents[r]}

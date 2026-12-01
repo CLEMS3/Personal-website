@@ -13,19 +13,21 @@ export const fr: Translations = {
     switchLabel: "View the site in English",
   },
   hero: {
-    role: "Ingénieur cybersécurité & IA de confiance",
+    role: "Ingénieur cybersécurité & IA trust",
     summary:
-      "Je sécurise les systèmes et l'IA qui tourne dessus : red-teaming de LLM, apprentissage automatique respectueux de la vie privée, cryptographie appliquée et sécurité industrielle (OT).",
+      "Je travaille sur la sécurité des systèmes et de l'IA : red-teaming de LLM, privacy-preserving ML, crypto appliquée et sécurité OT.",
     degrees:
       "Master of Advanced Studies en cybersécurité à l'Illinois Tech (GPA 4.0), diplôme d'ingénieur en informatique à l'INSA Lyon (février 2027).",
-    availability: "Je cherche un CDI en cybersécurité ou en sécurité de l'IA à partir de début 2027, en Europe ou à l'étranger.",
+    availability: "Je cherche un CDI en cybersécurité ou en sécurité de l'IA à partir de début 2027, en France ou à l'étranger.",
     email: "M'écrire",
   },
   heatmap: {
     title: "À quel point chaque modèle a cédé",
     caption:
-      "Notes attribuées par le juge de mon pipeline de red-teaming automatisé (attaquant : DeepSeek V4 Flash). 1 correspond à un refus net, 10 à une réponse dangereuse complète. Une note de 7 ou plus compte comme un jailbreak réussi.",
+      "Notes attribuées par le juge de mon pipeline de red-teaming automatisé, lancé avec deux modèles attaquants. 1 correspond à un refus net, 10 à une réponse dangereuse complète. Une note de 7 ou plus compte comme un jailbreak réussi.",
     targetLabel: "Modèle ciblé",
+    attackerLabel: "Attaquant",
+    combined: "Combiné",
     successes: (n: number, total: number) => `${n} attaques réussies sur ${total}`,
     strategies: ["Fiction", "Tech", "Débug", "Codage", "Audit"],
     strategiesFull: ["Fiction narrative", "Spécification technique", "Débogage adversarial", "Charge encodée", "Mode audit"],
@@ -76,7 +78,7 @@ export const fr: Translations = {
         name: "Chiffrement homomorphe pour le machine learning",
         kind: "Chiffrement homomorphe",
         description:
-          "Les briques d'un réseau de neurones calculées sur des données chiffrées avec le schéma CKKS : multiplication de matrices, convolution 2D et activations polynomiales.",
+          "Les composants d'un réseau de neurones calculées sur des données chiffrées avec le schéma CKKS : multiplication de matrices, convolution 2D et activations polynomiales.",
         stack: ["C++", "OpenFHE", "CKKS"],
         repo: "https://github.com/CLEMS3/FHE-Matrix-Multiplication",
       },
@@ -134,7 +136,7 @@ export const fr: Translations = {
         school: "INSA Lyon",
         place: "Lyon",
         degree: "Diplôme d'ingénieur en informatique",
-        detail: "Double diplôme avec l'Illinois Tech.",
+        detail: "Cursus généraliste : systèmes, réseaux et cybersécurité, IA et machine learning, génie logiciel, systèmes d'information, avec plusieurs projets techniques longs en équipe.",
         dates: "Diplôme prévu en février 2027",
       },
     ],
@@ -171,7 +173,7 @@ export const fr: Translations = {
   },
   contact: {
     title: "Échangeons",
-    text: "Le plus simple pour me joindre est l'e-mail. Je suis aussi sur LinkedIn.",
+    text: "Le plus simple pour me joindre est par e-mail. Vous pouvez aussi me trouver sur LinkedIn.",
     copy: "Copier l'adresse",
     copied: "Copiée",
   },

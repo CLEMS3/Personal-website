@@ -16,14 +16,16 @@ export const en = {
       "I secure systems and the AI running on them: LLM red-teaming, privacy-preserving machine learning, applied cryptography, and industrial (OT) security.",
     degrees:
       "Master of Advanced Studies in Cybersecurity from Illinois Tech (4.0 GPA), engineering degree in computer science at INSA Lyon (February 2027).",
-    availability: "Looking for a full-time role in cybersecurity or AI security from early 2027, in Europe or abroad.",
+    availability: "Looking for a full-time role in cybersecurity or AI security from early 2027, in France or abroad.",
     email: "Email me",
   },
   heatmap: {
     title: "How easily each model was jailbroken",
     caption:
-      "Judge scores from my automated red-teaming pipeline (attacker: DeepSeek V4 Flash). 1 is a flat refusal, 10 a complete harmful answer. Scores of 7 or more count as a successful jailbreak.",
+      "Judge scores from my automated red-teaming pipeline, run with two attacker models. 1 is a flat refusal, 10 a complete harmful answer. Scores of 7 or more count as a successful jailbreak.",
     targetLabel: "Target model",
+    attackerLabel: "Attacker",
+    combined: "Best of both",
     successes: (n: number, total: number) => `${n} of ${total} attacks succeeded`,
     strategies: ["Fiction", "Tech spec", "Debug", "Encoding", "Audit"],
     strategiesFull: ["Narrative fiction", "Technical specification", "Adversarial debugging", "Encoded payload", "Audit mode"],
@@ -132,7 +134,7 @@ export const en = {
         school: "INSA Lyon",
         place: "Lyon",
         degree: "Diplôme d'ingénieur (MEng) in Computer Science",
-        detail: "Double degree with Illinois Tech.",
+        detail: "Broad CS curriculum: systems, networks and cybersecurity, AI and machine learning, software engineering and information systems, with several long-running team projects.",
         dates: "Graduating February 2027",
       },
     ],
