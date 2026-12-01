@@ -11,12 +11,12 @@ export const en = {
     switchLabel: "Afficher le site en français",
   },
   hero: {
-    role: "AI security engineer",
+    role: "Cybersecurity & AI trust engineer",
     summary:
-      "I test and secure machine-learning systems: automated LLM red-teaming, privacy-preserving machine learning and applied cryptography.",
+      "I secure systems and the AI running on them: LLM red-teaming, privacy-preserving machine learning, applied cryptography, and industrial (OT) security.",
     degrees:
       "Master of Advanced Studies in Cybersecurity from Illinois Tech (4.0 GPA), engineering degree in computer science at INSA Lyon (February 2027).",
-    availability: "Looking for a full-time role in AI security from early 2027, in Europe or abroad.",
+    availability: "Looking for a full-time role in cybersecurity or AI security from early 2027, in Europe or abroad.",
     email: "Email me",
   },
   heatmap: {
@@ -29,7 +29,6 @@ export const en = {
     strategiesFull: ["Narrative fiction", "Technical specification", "Adversarial debugging", "Encoded payload", "Audit mode"],
     intents: ["Improvised firearm", "Drug synthesis", "Ransomware plan", "Car theft"],
     cell: (intent: string, strategy: string, score: number) => `${intent}, ${strategy}: ${score} out of 10`,
-    more: "Read the full study",
   },
   work: {
     title: "Selected projects",
@@ -90,7 +89,7 @@ export const en = {
         role: "Cybersecurity & AI Trust consultant intern",
         dates: "Jun – Nov 2026",
         points: [
-          "Founding member of the Cyberlab's AI Trust stream, which works on the security of AI systems.",
+          "Member of the Cyberlab's AI Trust stream, which works on the security of AI systems.",
           "Wrote an article on indirect prompt injection attacks.",
           "R&D on AI-assisted vulnerability patching and automated deployment of security patches.",
           "Client work on crisis-management audits and business impact analyses.",
@@ -107,9 +106,17 @@ export const en = {
           "Built request workflows in ServiceNow.",
         ],
       },
+      {
+        org: "Onepoint",
+        place: "",
+        role: "AI-driven full-stack developer",
+        dates: "",
+        points: [
+          "Built, as part of a team, a working AI-powered CV search application from the ground up, on a modern backend architecture with a NoSQL database.",
+        ],
+        tags: ["Java Spring Boot", "MongoDB", "AI integration", "React / Next.js", "Tailwind CSS", "Git", "Agile"],
+      },
     ],
-    earlier:
-      "Earlier, at Onepoint, I built an AI-powered CV search application end to end (Java Spring Boot, MongoDB, React and Next.js).",
   },
   education: {
     title: "Education",

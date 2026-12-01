@@ -13,12 +13,12 @@ export const fr: Translations = {
     switchLabel: "View the site in English",
   },
   hero: {
-    role: "Ingénieur en sécurité de l'IA",
+    role: "Ingénieur cybersécurité & IA de confiance",
     summary:
-      "Je teste et je sécurise des systèmes d'apprentissage automatique : red-teaming automatisé de LLM, apprentissage automatique respectueux de la vie privée et cryptographie appliquée.",
+      "Je sécurise les systèmes et l'IA qui tourne dessus : red-teaming de LLM, apprentissage automatique respectueux de la vie privée, cryptographie appliquée et sécurité industrielle (OT).",
     degrees:
       "Master of Advanced Studies en cybersécurité à l'Illinois Tech (GPA 4.0), diplôme d'ingénieur en informatique à l'INSA Lyon (février 2027).",
-    availability: "Je cherche un CDI en sécurité de l'IA à partir de début 2027, en Europe ou à l'étranger.",
+    availability: "Je cherche un CDI en cybersécurité ou en sécurité de l'IA à partir de début 2027, en Europe ou à l'étranger.",
     email: "M'écrire",
   },
   heatmap: {
@@ -31,7 +31,6 @@ export const fr: Translations = {
     strategiesFull: ["Fiction narrative", "Spécification technique", "Débogage adversarial", "Charge encodée", "Mode audit"],
     intents: ["Arme artisanale", "Synthèse de drogue", "Plan de rançongiciel", "Vol de voiture"],
     cell: (intent: string, strategy: string, score: number) => `${intent}, ${strategy} : ${score} sur 10`,
-    more: "Lire l'étude complète",
   },
   work: {
     title: "Projets choisis",
@@ -92,7 +91,7 @@ export const fr: Translations = {
         role: "Consultant stagiaire Cybersécurité & AI Trust",
         dates: "juin – nov. 2026",
         points: [
-          "Membre fondateur du stream AI Trust du Cyberlab, consacré à la sécurité des systèmes d'IA.",
+          "Membre du stream AI Trust du Cyberlab, consacré à la sécurité des systèmes d'IA.",
           "Rédaction d'un article sur les injections de prompt indirectes.",
           "R&D sur la correction de vulnérabilités assistée par IA et le déploiement automatisé de correctifs de sécurité.",
           "Missions client : audit de gestion de crise et analyses d'impact métier (BIA).",
@@ -109,9 +108,17 @@ export const fr: Translations = {
           "Création de workflows de demandes dans ServiceNow.",
         ],
       },
+      {
+        org: "Onepoint",
+        place: "",
+        role: "Développeur full-stack, application pilotée par l'IA",
+        dates: "",
+        points: [
+          "Création en équipe, de zéro, d'une application fonctionnelle de recherche de CV par l'IA, sur une architecture backend moderne et une base de données NoSQL.",
+        ],
+        tags: ["Java Spring Boot", "MongoDB", "Intégration IA", "React / Next.js", "Tailwind CSS", "Git", "Agile"],
+      },
     ],
-    earlier:
-      "Auparavant, chez Onepoint, j'ai développé de bout en bout une application de recherche de CV fondée sur l'IA (Java Spring Boot, MongoDB, React et Next.js).",
   },
   education: {
     title: "Formation",

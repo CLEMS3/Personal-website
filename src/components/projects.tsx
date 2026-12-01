@@ -3,6 +3,7 @@
 import { Github, Play } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { Section } from "./section";
+import { Heatmap } from "./heatmap";
 
 type Project = {
   name: string;
@@ -23,16 +24,16 @@ export function Projects() {
       <ul className="divide-y divide-rule">
         {items.map((p, i) => (
           <li key={p.name} className={i === 0 ? "pb-10" : "py-10 last:pb-0"}>
-            <p className="text-sm font-medium text-signal">{p.kind}</p>
+            <p className="text-sm font-medium text-accent">{p.kind}</p>
             <h3 className="mt-1 text-xl font-bold tracking-tight md:text-2xl">{p.name}</h3>
             <p className="mt-3 max-w-[68ch] leading-relaxed">{p.description}</p>
             {p.result && (
-              <p className="mt-3 max-w-[68ch] border-l-2 border-signal pl-4 font-medium leading-relaxed">{p.result}</p>
+              <p className="mt-3 max-w-[68ch] border-l-2 border-accent pl-4 font-medium leading-relaxed">{p.result}</p>
             )}
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
               <ul className="flex flex-wrap gap-1.5" aria-label="Stack">
                 {p.stack.map((s) => (
-                  <li key={s} className="rounded-full bg-[#e4e6dd] px-2.5 py-0.5 text-sm text-muted">
+                  <li key={s} className="rounded-md bg-chip px-2.5 py-0.5 text-sm text-muted">
                     {s}
                   </li>
                 ))}
@@ -50,6 +51,11 @@ export function Projects() {
                 </a>
               )}
             </div>
+            {p.name === "JailbreakLLM" && (
+              <div className="mt-8">
+                <Heatmap />
+              </div>
+            )}
           </li>
         ))}
       </ul>

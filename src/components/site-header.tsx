@@ -35,7 +35,7 @@ export function SiteHeader() {
             onClick={() => setLanguage(language === "en" ? "fr" : "en")}
             aria-label={t.nav.switchLabel}
             lang={language === "en" ? "fr" : "en"}
-            className="ml-2 rounded-full border border-rule px-3 py-1 text-muted transition-colors hover:border-ink hover:text-ink"
+            className="ml-2 rounded-md border border-rule px-3 py-1 text-muted transition-colors hover:border-ink hover:text-ink"
           >
             {t.nav.switchTo}
           </button>

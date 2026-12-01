@@ -1,15 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --color-paper: #f2f3ee;
-  --color-paper-raised: #f9faf6;
-  --color-ink: #141b2d;
-  --color-muted: #586174;
-  --color-rule: #d6d9cf;
-  --color-signal: #b4380e;
-  --color-signal-deep: #6e1a06;
+  --color-paper: #f5f7fa;
+  --color-paper-raised: #ffffff;
+  --color-ink: #0b1f33;
+  --color-muted: #52637a;
+  --color-rule: #d5dde8;
+  --color-chip: #e7edf5;
+  --color-accent: #1f4fd1;
+  --color-accent-light: #7aa2ff;
+  --color-heat-low: #e3e9f1;
+  --color-heat-high: #9f1239;
 }
 
 @layer base {
@@ -22,12 +25,11 @@
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01";
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: color-mix(in oklch, var(--color-signal) 25%, transparent);
+    background: color-mix(in oklab, var(--color-accent) 22%, transparent);
   }
 
   a {
@@ -36,7 +38,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-signal);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -55,13 +57,21 @@
   }
 }
 
-/* Heatmap cells: colour is a mix of the paper tone and the signal colour, weighted by the score. */
+/* Heatmap cells: colour goes from a neutral blue-grey (refusal) to crimson (full jailbreak), weighted by the score. */
 .heat-cell {
   --mix: calc((var(--score) - 1) / 9 * 100%);
-  background-color: color-mix(in oklab, var(--color-signal-deep) var(--mix), #e4e6dd);
+  background-color: color-mix(in oklab, var(--color-heat-high) var(--mix), var(--color-heat-low));
   transition: background-color 350ms ease, color 350ms ease;
+}
+
+/* The cells fill in once, when the heatmap first scrolls into view. */
+.heat-hidden .heat-cell {
+  opacity: 0;
+}
+
+.heat-shown .heat-cell {
   animation: heat-in 500ms ease-out both;
-  animation-delay: calc(var(--i) * 28ms + 150ms);
+  animation-delay: calc(var(--i) * 35ms + 100ms);
 }
 
 @keyframes heat-in {

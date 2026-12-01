@@ -1,17 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/schibsted-grotesk";
+import "@fontsource-variable/ibm-plex-sans";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/i18n";
 
 const description =
-  "Clément Chapard, AI security engineer: automated LLM red-teaming, privacy-preserving machine learning and applied cryptography. Illinois Tech (MAS Cybersecurity) and INSA Lyon.";
+  "Clément Chapard, cybersecurity & AI trust engineer: LLM red-teaming, privacy-preserving machine learning, applied cryptography and OT security. Illinois Tech (MAS Cybersecurity) and INSA Lyon.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://clement.chapard.com"),
-  title: "Clément Chapard · AI security engineer",
+  title: "Clément Chapard · Cybersecurity & AI trust engineer",
   description,
   openGraph: {
-    title: "Clément Chapard · AI security engineer",
+    title: "Clément Chapard · Cybersecurity & AI trust engineer",
     description,
     url: "https://clement.chapard.com",
     siteName: "Clément Chapard",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f2f3ee",
+  themeColor: "#f5f7fa",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

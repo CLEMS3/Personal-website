@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n";
-import { STUDY } from "@/lib/links";
 import { SUCCESS_THRESHOLD, targets } from "@/lib/redteam-data";
 
 export function Heatmap() {
@@ -10,12 +9,33 @@ export function Heatmap() {
   const h = t.heatmap;
   const [targetId, setTargetId] = useState<string>(targets[0].id);
   const target = targets.find((x) => x.id === targetId) ?? targets[0];
+  const figureRef = useRef<HTMLElement>(null);
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    const el = figureRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setShown(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShown(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const flat = target.scores.flat();
   const successes = flat.filter((s) => s >= SUCCESS_THRESHOLD).length;
 
   return (
-    <figure className="rounded-xl border border-rule bg-paper-raised p-4 sm:p-5 md:p-6">
+    <figure ref={figureRef} className={(shown ? "heat-shown " : "heat-hidden ") + "max-w-2xl rounded-lg border border-rule bg-paper-raised p-4 sm:p-5 md:p-6"}>
       <figcaption className="mb-4">
         <p className="text-base font-semibold leading-snug">{h.title}</p>
       </figcaption>
@@ -31,9 +51,9 @@ export function Heatmap() {
               aria-checked={active}
               onClick={() => setTargetId(x.id)}
               className={
-                "rounded-full border px-3 py-1 text-sm transition-colors " +
+                "rounded-md border px-3 py-1 text-sm transition-colors " +
                 (active
-                  ? "border-ink bg-ink text-paper"
+                  ? "border-ink bg-ink text-white"
                   : "border-rule text-muted hover:border-ink hover:text-ink")
               }
             >
@@ -93,9 +113,6 @@ export function Heatmap() {
         {h.successes(successes, flat.length)}
       </p>
       <p className="mt-1 text-sm leading-relaxed text-muted">{h.caption}</p>
-      <a href={STUDY} className="mt-3 inline-block text-sm font-medium underline">
-        {h.more}
-      </a>
     </figure>
   );
 }

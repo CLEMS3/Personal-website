@@ -48,7 +48,7 @@ export function Beyond() {
 
   return (
     <Section id="beyond" title={t.beyond.title}>
-      <ul className="max-w-[68ch] list-disc space-y-2 pl-5 leading-relaxed marker:text-rule">
+      <ul className="max-w-[68ch] list-disc space-y-2 pl-5 leading-relaxed marker:text-muted">
         {t.beyond.items.map((item) => (
           <li key={item}>{item}</li>
         ))}
