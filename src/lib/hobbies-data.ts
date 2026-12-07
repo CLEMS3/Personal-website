@@ -7,6 +7,8 @@ export type VisitedCountry = {
   fr: string;
   continent: Continent;
   lived?: boolean;
+  /** A territory of another country: shown on the map and in the list, but not counted as a country. */
+  territory?: boolean;
   /** Countries too small for the map outline are drawn as a dot at [longitude, latitude]. */
   point?: [number, number];
 };
@@ -25,6 +27,7 @@ export const visitedCountries: VisitedCountry[] = [
   { id: "492", en: "Monaco", fr: "Monaco", continent: "europe", point: [7.42, 43.74] },
   { id: "336", en: "Vatican City", fr: "Vatican", continent: "europe", point: [12.45, 41.9] },
   { id: "840", en: "United States", fr: "États-Unis", continent: "northAmerica", lived: true },
+  { id: "630", en: "Puerto Rico", fr: "Porto Rico", continent: "northAmerica", territory: true, point: [-66.5, 18.2] },
   { id: "604", en: "Peru", fr: "Pérou", continent: "southAmerica" },
   { id: "788", en: "Tunisia", fr: "Tunisie", continent: "africa" },
   { id: "834", en: "Tanzania", fr: "Tanzanie", continent: "africa" },

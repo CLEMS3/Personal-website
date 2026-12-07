@@ -38,7 +38,7 @@ export function Travel({ views }: { views: { world: MapView; europe: MapView } }
   return (
     <Section id="travel" title={tr.title}>
       <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="text-3xl font-bold tracking-tight md:text-4xl">{tr.countriesCount(visitedCountries.length)}</span>
+        <span className="text-3xl font-bold tracking-tight md:text-4xl">{tr.countriesCount(visitedCountries.filter((v) => !v.territory).length)}</span>
         <span className="text-lg text-muted">
           · {tr.continentsCount(continents.length)}
         </span>
