@@ -60,11 +60,13 @@ export const fr: Translations = {
         repo: "https://github.com/CLEMS3/ConfidentialML",
       },
       {
-        name: "Analyse statique et correction automatique",
+        name: "Analyse statique et exécution symbolique",
         kind: "Sécurité logicielle",
         description:
-          "Des outils qui détectent des vulnérabilités dans le code source par analyse statique et génèrent leurs correctifs, construits sur Soot pour Java et Slither pour les smart contracts Solidity.",
-        stack: ["Soot", "Slither"],
+          "Trois outils d'analyse de programmes réalisés pour mon cours de sécurité logicielle à l'Illinois Tech : un analyseur d'APK Android sur Soot qui repère les appels à des API sensibles et exporte le graphe de flot de contrôle de chaque méthode, un script angr qui cartographie le flot de contrôle d'un binaire et retrouve par exécution symbolique l'entrée qui atteint un appel cible, et un outil sur Slither qui construit les graphes de dépendances (contrôle et données) de chaque fonction d'un contrat Solidity.",
+        result:
+          "Mot de passe caché d'un binaire retrouvé par exécution symbolique, et graphes de dépendances générés pour les 9 fonctions d'un portefeuille multisignature.",
+        stack: ["Soot", "angr", "Slither", "Java", "Python"],
       },
       {
         name: "SecureShare",

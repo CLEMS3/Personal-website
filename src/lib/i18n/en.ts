@@ -58,11 +58,13 @@ export const en = {
         repo: "https://github.com/CLEMS3/ConfidentialML",
       },
       {
-        name: "Static analysis and automated patching",
+        name: "Static analysis and symbolic execution",
         kind: "Software security",
         description:
-          "Tools that find vulnerabilities in source code by static analysis and generate fixes for them, built on Soot for Java and Slither for Solidity smart contracts.",
-        stack: ["Soot", "Slither"],
+          "Three program-analysis tools built for my Software Security course at Illinois Tech: an Android APK analyzer on Soot that flags calls to sensitive APIs and exports a control-flow graph for every method, an angr script that maps a binary's control flow and uses symbolic execution to recover the input reaching a target call, and a Slither tool that builds program dependence graphs (control and data dependencies) for each function of a Solidity contract.",
+        result:
+          "Recovered a binary's hidden password by symbolic execution, and generated dependence graphs for all 9 functions of a multi-signature wallet contract.",
+        stack: ["Soot", "angr", "Slither", "Java", "Python"],
       },
       {
         name: "SecureShare",
