@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { Section } from "./section";
 
@@ -53,6 +54,10 @@ export function Beyond() {
           <li key={item}>{item}</li>
         ))}
       </ul>
+      <a href="/hobbies/" className="mt-5 inline-flex items-center gap-1.5 font-medium text-accent underline">
+        {t.beyond.hobbiesLink}
+        <ArrowRight aria-hidden className="h-4 w-4" />
+      </a>
       <p className="mt-8 font-semibold">{t.beyond.languagesTitle}</p>
       <p className="mt-1 max-w-[68ch] leading-relaxed text-muted">{t.beyond.languages}</p>
     </Section>

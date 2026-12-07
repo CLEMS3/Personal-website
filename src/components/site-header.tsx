@@ -5,16 +5,17 @@ import { useLanguage } from "@/lib/i18n";
 export function SiteHeader() {
   const { t, language, setLanguage } = useLanguage();
   const links = [
-    { href: "#projects", label: t.nav.work },
-    { href: "#experience", label: t.nav.experience },
-    { href: "#education", label: t.nav.education },
-    { href: "#contact", label: t.nav.contact },
+    { href: "/#projects", label: t.nav.work },
+    { href: "/#experience", label: t.nav.experience },
+    { href: "/#education", label: t.nav.education },
+    { href: "/hobbies/", label: t.nav.hobbies },
+    { href: "/#contact", label: t.nav.contact },
   ];
 
   return (
     <header className="sticky top-0 z-40 border-b border-rule/80 bg-paper/90 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
-        <a href="#top" className="font-semibold tracking-tight no-underline">
+        <a href="/" className="font-semibold tracking-tight no-underline">
           Clément Chapard
         </a>
         <nav aria-label="Main" className="flex items-center gap-1 text-sm">
