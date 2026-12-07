@@ -115,7 +115,7 @@ export const fr: Translations = {
         org: "Onepoint",
         place: "",
         role: "Développeur full-stack, application pilotée par l'IA",
-        dates: "",
+        dates: "juin – août 2024",
         points: [
           "Création en équipe, de zéro, d'une application fonctionnelle de recherche de CV par l'IA, sur une architecture backend moderne et une base de données NoSQL.",
         ],

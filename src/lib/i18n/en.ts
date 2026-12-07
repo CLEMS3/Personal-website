@@ -113,7 +113,7 @@ export const en = {
         org: "Onepoint",
         place: "",
         role: "AI-driven full-stack developer",
-        dates: "",
+        dates: "Jun – Aug 2024",
         points: [
           "Built, as part of a team, a working AI-powered CV search application from the ground up, on a modern backend architecture with a NoSQL database.",
         ],
