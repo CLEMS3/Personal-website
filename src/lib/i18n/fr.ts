@@ -177,7 +177,7 @@ export const fr: Translations = {
   },
   hobbies: {
     pageTitle: "Loisirs",
-    intro: "En dehors de la cybersécurité, je voyage dès que je peux et je m'entraîne en sport d'endurance. Cette page rassemble les deux.",
+    intro: "Quand je ne travaille pas, je suis souvent en voyage ou en train de courir.",
     back: "Retour à la page principale",
     travel: {
       title: "Voyages",

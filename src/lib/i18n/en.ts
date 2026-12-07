@@ -175,7 +175,7 @@ export const en = {
   },
   hobbies: {
     pageTitle: "Hobbies",
-    intro: "Away from security work, I travel whenever I can and train for endurance sport. This page collects both.",
+    intro: "When I'm not working, I'm usually travelling or running.",
     back: "Back to the main page",
     travel: {
       title: "Travel",
