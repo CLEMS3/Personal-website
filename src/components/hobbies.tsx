@@ -34,14 +34,13 @@ export function Travel({ views }: { views: { world: MapView; europe: MapView } }
   const { t, language } = useLanguage();
   const tr = t.hobbies.travel;
   const continents = continentOrder.filter((c) => visitedCountries.some((v) => v.continent === c));
-  const lived = visitedCountries.filter((c) => c.lived).length;
 
   return (
     <Section id="travel" title={tr.title}>
       <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="text-3xl font-bold tracking-tight md:text-4xl">{tr.countriesCount(visitedCountries.length)}</span>
         <span className="text-lg text-muted">
-          · {tr.continentsCount(continents.length)} · {tr.livedCount(lived)}
+          · {tr.continentsCount(continents.length)}
         </span>
       </p>
 
@@ -56,7 +55,7 @@ export function Travel({ views }: { views: { world: MapView; europe: MapView } }
             <dd className="mt-1 leading-relaxed text-muted">
               {visitedCountries
                 .filter((v) => v.continent === c)
-                .map((v) => v[language] + (v.lived ? ` (${tr.lived})` : ""))
+                .map((v) => v[language])
                 .join(", ")}
             </dd>
           </div>

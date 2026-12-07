@@ -54,6 +54,10 @@ export function TravelMap({ views }: { views: Record<ViewId, MapView> }) {
     onBlur: () => setTip(null),
   });
 
+  /** Lived-in countries get their own colour; the hovered or focused country dims slightly. */
+  const fillClass = (id: string) =>
+    (visitedById.get(id)?.lived ? "fill-lived" : "fill-accent") + (tip?.id === id ? " opacity-70" : "");
+
   const list = visitedCountries.map((c) => c[language]).join(", ");
   const tipCountry = tip ? visitedById.get(tip.id) : undefined;
   const flipLeft = tip ? tip.x > (wrapRef.current?.clientWidth ?? 0) * 0.7 : false;
@@ -109,7 +113,7 @@ export function TravelMap({ views }: { views: Record<ViewId, MapView> }) {
                   strokeWidth={0.6}
                   className={
                     "cursor-default stroke-paper outline-none transition-colors " +
-                    (tip?.id === s.id ? "fill-ink" : "fill-accent")
+                    fillClass(s.id)
                   }
                   {...interactive(s.id)}
                 />
@@ -125,7 +129,7 @@ export function TravelMap({ views }: { views: Record<ViewId, MapView> }) {
                   cy={d.y}
                   r={4}
                   strokeWidth={2}
-                  className={"stroke-paper transition-colors " + (tip?.id === d.id ? "fill-ink" : "fill-accent")}
+                  className={"stroke-paper transition-colors " + fillClass(d.id)}
                 />
               </g>
             ))}
@@ -143,7 +147,6 @@ export function TravelMap({ views }: { views: Record<ViewId, MapView> }) {
             }}
           >
             <span className="font-semibold">{tipCountry[language]}</span>
-            {tipCountry.lived && <span className="text-muted"> · {tr.lived}</span>}
           </div>
         )}
       </div>
@@ -154,8 +157,8 @@ export function TravelMap({ views }: { views: Record<ViewId, MapView> }) {
           {tr.legendVisited}
         </span>
         <span className="inline-flex items-center gap-2">
-          <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-accent ring-2 ring-paper outline outline-1 outline-rule" />
-          {tr.legendSmall}
+          <span aria-hidden className="h-3 w-3 rounded-[3px] bg-lived" />
+          {tr.legendLived}
         </span>
       </figcaption>
     </figure>

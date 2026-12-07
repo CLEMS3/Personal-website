@@ -181,14 +181,13 @@ export const en = {
       title: "Travel",
       countriesCount: (n: number) => `${n} countries`,
       continentsCount: (n: number) => `${n} continents`,
-      livedCount: (n: number) => `lived in ${n}`,
       mapLabel: (list: string) => `World map highlighting the countries I have visited: ${list}.`,
       viewLabel: "Map view",
       viewWorld: "World",
       viewEurope: "Europe",
       lived: "lived there",
       legendVisited: "Visited",
-      legendSmall: "Visited, too small to outline",
+      legendLived: "Lived there",
       continents: {
         europe: "Europe",
         northAmerica: "North America",
@@ -199,7 +198,7 @@ export const en = {
     },
     running: {
       title: "Running",
-      intro: "Running is the core of my training, alongside cycling, swimming and strength work. My personal records:",
+      intro: "Personal records, from 5 km to the marathon.",
       pace: "per km",
       distances: {
         "5k": "5 km",

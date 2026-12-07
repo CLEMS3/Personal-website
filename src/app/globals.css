@@ -13,6 +13,7 @@
   --color-accent-light: #7aa2ff;
   --color-heat-low: #e3e9f1;
   --color-heat-high: #9f1239;
+  --color-lived: #9f1239;
 }
 
 @layer base {

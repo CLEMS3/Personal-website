@@ -183,14 +183,13 @@ export const fr: Translations = {
       title: "Voyages",
       countriesCount: (n: number) => `${n} pays`,
       continentsCount: (n: number) => `${n} continents`,
-      livedCount: (n: number) => `${n} où j'ai vécu`,
       mapLabel: (list: string) => `Carte du monde mettant en évidence les pays que j'ai visités : ${list}.`,
       viewLabel: "Vue de la carte",
       viewWorld: "Monde",
       viewEurope: "Europe",
       lived: "j'y ai vécu",
-      legendVisited: "Visité",
-      legendSmall: "Visité, trop petit pour être tracé",
+      legendVisited: "Pays visités",
+      legendLived: "Pays où j'ai vécu",
       continents: {
         europe: "Europe",
         northAmerica: "Amérique du Nord",
@@ -201,7 +200,7 @@ export const fr: Translations = {
     },
     running: {
       title: "Course à pied",
-      intro: "La course à pied est le cœur de mon entraînement, avec le vélo, la natation et la musculation. Mes records personnels :",
+      intro: "Records personnels, du 5 km au marathon.",
       pace: "par km",
       distances: {
         "5k": "5 km",
